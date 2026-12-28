@@ -1,0 +1,17 @@
+# Weekly: are the actions in our customer-facing snippets on their latest major version?
+# A red run means a new major is out: read its release notes and test it before bumping the snippets.
+name: pinned-majors
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
+        with:
+          persist-credentials: false
+      - run: scripts/check-pinned-majors.sh

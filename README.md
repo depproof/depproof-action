@@ -29,7 +29,9 @@ jobs:
   scan:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false   # the scanner never needs a git token
       - uses: depproof/depproof-action@v2
       - uses: actions/upload-artifact@v4
         if: always()
