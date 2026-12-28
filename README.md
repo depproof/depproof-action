@@ -1,8 +1,6 @@
-# depproof — dependency vulnerability & license audit for Maven, Gradle, npm, Python, Go & .NET
+# depproof — find which third-party dependency vulnerabilities matter, for Maven, Gradle, npm, Python, Go & .NET
 
-Catch vulnerable and non-compliant dependencies in your pull request — the scan runs entirely inside your CI runner, and **your source and manifests never leave it**.
-
-depproof scans your Maven, Gradle, npm/pnpm/yarn, Python, Go and .NET (NuGet) dependency manifests against [OSV.dev](https://osv.dev) for known vulnerabilities and public [SPDX](https://spdx.org/licenses/) license data for licensing, emits CycloneDX 1.6 SBOMs, and sets a pass/fail exit code that gates your PR.
+Dependency scanners flag hundreds of third-party vulnerabilities, and every one looks urgent. depproof shows which ones are in the code you ship and which sit only in build and test tools, so you know which fix to merge. The scan runs inside your CI runner, and your source and manifests never leave it.
 
 > 📖 **Full docs, guides & license explainers: [depproof.com](https://depproof.com).**
 
@@ -10,7 +8,7 @@ depproof scans your Maven, Gradle, npm/pnpm/yarn, Python, Go and .NET (NuGet) de
 
 - **Privacy-first.** The scan runs inside your GitHub Actions runner. Your `pom.xml` / `build.gradle.kts` / `package-lock.json` never leave it — only individual package coordinates are checked against public registries and vulnerability/license databases. No source uploaded, no account, no telemetry.
 - **Monorepo-aware.** Auto-discovers every manifest in your repo by default (Maven, Gradle & npm/pnpm/yarn, in any subdirectory). Multi-module Maven projects are handled correctly so child modules build on their parent.
-- **Accurate transitive resolution.** Resolves the full transitive dependency tree so it matches what your build actually ships — Spring Boot / Kotlin / Quarkus managed versions included — so you don't get false-positive CVEs against versions you've already patched.
+- **Dependencies of dependencies, resolved like your build.** Resolves the full transitive dependency tree so it matches what your build actually ships — Spring Boot / Kotlin / Quarkus managed versions included — so you don't get false-positive CVEs against versions you've already patched.
 - **Free for small businesses.** No cost for organizations under $1M annual revenue — no signup, no API key, no quota. (Larger orgs: commercial license — licensing@depproof.com.)
 
 ## Quick start

@@ -1,5 +1,5 @@
 name: 'depproof — Maven, Gradle, npm, Python, Go & .NET Dependency & License Audit'
-description: 'Scan Maven, Gradle, npm/pnpm/yarn, Python, Go & .NET deps for vulnerabilities & license risk. Transitive resolution, CycloneDX SBOM, PR gate.'
+description: 'Find which third-party dependency vulnerabilities matter in your PR: what ships vs build-only. Runs in your CI runner.'
 author: 'depproof'
 branding:
   icon: 'shield'
